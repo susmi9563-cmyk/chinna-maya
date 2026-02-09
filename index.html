@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wedding Love Gift</title>
+
+<style>
+body,html{
+ margin:0;
+ padding:0;
+ font-family:'Poppins',sans-serif;
+ height:100%;
+ overflow-x:hidden;
+ color:white;
+}
+
+/* BACKGROUND SLIDER */
+#bg-slider{
+ position:fixed;
+ top:0;left:0;
+ width:100%;
+ height:100%;
+ z-index:-2;
+}
+
+#bg-slider img{
+ position:absolute;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ opacity:0;
+ transition:opacity 2s ease-in-out, transform 6s ease-in-out;
+ transform:scale(1.05);
+}
+
+#bg-slider img.active{
+ opacity:1;
+ transform:scale(1);
+}
+
+/* LIGHT OVERLAY */
+#overlay{
+ position:fixed;
+ top:0;left:0;
+ width:100%;
+ height:100%;
+ background:rgba(0,0,0,0.15);
+ z-index:-1;
+}
+
+.container{
+ max-width:900px;
+ margin:auto;
+ padding:20px;
+ text-align:center;
+}
+
+/* QUIZ CARDS */
+.quiz-card{
+ background:rgba(255,255,255,0.05);
+ border-radius:16px;
+ padding:20px;
+ margin:20px 0;
+}
+
+/* BUTTON */
+button{
+ background:#ff3366;
+ color:white;
+ border:none;
+ padding:10px 16px;
+ border-radius:20px;
+ cursor:pointer;
+}
+
+/* MUSIC BUTTON */
+#musicBtn{
+ position:fixed;
+ bottom:20px;
+ right:20px;
+ background:#ff3366;
+ color:white;
+ border:none;
+ padding:12px 14px;
+ border-radius:50%;
+ font-size:18px;
+ cursor:pointer;
+}
+
+/* FALLING HEARTS */
+.heart{
+ position:fixed;
+ top:-50px;
+ font-size:24px;
+ color:#ff3366;
+ animation:fall linear forwards;
+}
+@keyframes fall{
+ to{transform:translateY(110vh);}
+}
+
+/* Hide quiz at first */
+#quiz-section{display:none;}
+
+footer{margin:30px 0;font-size:.9rem;}
+</style>
+</head>
+
+<body>
+
+<!-- YOUR 11 BACKGROUND IMAGES -->
+<div id="bg-slider">
+<img src="file:///C:/Users/HP/Desktop/love/images/photo1.jpeg" class="active" />
+<img src="file:///C:/Users/HP/Desktop/love/images/photo2.jpeg" />
+<img src="file:///C:/Users/HP/Desktop/love/images/photo3.jpeg" />
+<img src="file:///C:/Users/HP/Desktop/love/images/photo4.jpeg" />
+<img src="file:///C:/Users/HP/Desktop/love/images/photo5.jpeg" />
+<img src="file:///C:/Users/HP/Desktop/love/images/photo6.jpeg" />
+<img src="file:///C:/Users/HP/Desktop/love/images/photo7.jpeg" />
+<img src="file:///C:/Users/HP/Desktop/love/images/photo8.jpeg" />
+<img src="file:///C:/Users/HP/Desktop/love/images/photo9.jpeg" />
+<img src="file:///C:/Users/HP/Desktop/love/images/photo10.jpeg" />
+<img src="file:///C:/Users/HP/Desktop/love/images/photo11.jpeg" />
+</div>
+
+<div id="overlay"></div>
+
+<!-- YOUR AUDIO -->
+<audio id="bg-music" loop>
+  <source src="file:///C:/Users/HP/Desktop/love/images/Vaalu Kanuladaanaa - SenSongsMp3.Co.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicBtn" onclick="toggleMusic()">🎵</button>
+
+<!-- FIRST SCREEN (QR SCAN SCREEN) -->
+<div class="container" id="welcome-screen">
+<h1>💍 Happy Wedding Anniversary 💍</h1>
+<h2>Chinna Maya ❤️ Chinna Akka</h2>
+<p>May your love grow stronger every day! 🌹</p>
+<button onclick="startQuiz()">Start Love Quiz 💕</button>
+</div>
+
+<!-- QUIZ SECTION -->
+<div class="container" id="quiz-section">
+<h1>Our Love Quiz ❤️</h1>
+<div id="quote-box"></div>
+
+<div id="quiz"></div>
+<button onclick="submitQuiz()">Submit Answers</button>
+<h2 id="result"></h2>
+
+<footer>Made with love for Feb 23 💕</footer>
+</div>
+
+<script>
+// Background slider
+let i=0;const imgs=document.querySelectorAll('#bg-slider img');
+setInterval(()=>{
+  imgs[i].classList.remove('active');
+  i=(i+1)%imgs.length;
+  imgs[i].classList.add('active');
+},5000);
+
+// Quotes
+const quotes=[
+"Our first hello became our forever.",
+"Two hearts, one beautiful journey.",
+"Love begins with one sweet memory.",
+"Together forever in love."
+];
+document.getElementById('quote-box').innerText =
+quotes[Math.floor(Math.random()*quotes.length)];
+
+// Falling hearts
+setInterval(()=>{
+ const h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='❤';
+ h.style.left=Math.random()*100+'vw';
+ h.style.animationDuration=3+Math.random()*3+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},600);
+
+// Music control
+const music = document.getElementById("bg-music");
+function toggleMusic(){
+ if(music.paused){
+   music.play();
+   document.getElementById("musicBtn").innerText="🔊";
+ } else {
+   music.pause();
+   document.getElementById("musicBtn").innerText="🎵";
+ }
+}
+
+// Show quiz after welcome screen
+function startQuiz(){
+ document.getElementById("welcome-screen").style.display="none";
+ document.getElementById("quiz-section").style.display="block";
+}
+
+// ======= 15 PERSONAL LOVE QUESTIONS =======
+const questions = [
+  {q:"When did you both first meet?", options:["2021","2022","2023","2024"]},
+  {q:"Where did you first meet?", options:["College","Office","Online","Friend’s house"]},
+  {q:"When was your first date?", options:["Feb 14","March 10","April 5","May 1"]},
+  {q:"Where was your first date?", options:["Cafe","Restaurant","Beach","Movie"]},
+  {q:"What did you do on first date?", options:["Talked","Watched movie","Walked","Ate"]},
+  {q:"When was your first lunch together?", options:["Monday","Friday","Saturday","Sunday"]},
+  {q:"Where did you first eat together?", options:["Restaurant","Home","Cafe","Mall"]},
+  {q:"Who said 'I love you' first?", options:["Maya","Akka","Both","Family"]},
+  {q:"What was your first gift?", options:["Rose","Chocolate","Ring","Teddy"]},
+  {q:"Best memory together?", options:["Trip","Movie","Dinner","Long talk"]},
+  {q:"Favorite place together?", options:["Beach","Park","Cafe","Home"]},
+  {q:"What makes you happiest?", options:["Talking","Travel","Food","Movies"]},
+  {q:"Best moment of your love?", options:["First meet","First date","Trip","Wedding"]},
+  {q:"What represents your love?", options:["Rose","Heart","Ring","Song"]},
+  {q:"Will your love last forever?", options:["Yes","Definitely","Always","Of course"]}
+];
+
+const quizDiv=document.getElementById('quiz');
+questions.forEach((item,idx)=>{
+ const card=document.createElement('div');
+ card.className='quiz-card';
+ let optionsHTML='';
+ item.options.forEach(opt=>{
+   optionsHTML += `
+   <label style="display:block;margin:8px 0;cursor:pointer;">
+     <input type="radio" name="q${idx}" value="${opt}" style="margin-right:8px;" /> ${opt}
+   </label>`;
+ });
+ card.innerHTML=`<p>${idx+1}. ${item.q}</p>${optionsHTML}`;
+ quizDiv.appendChild(card);
+});
+
+function submitQuiz(){
+ document.getElementById('result').innerText =
+ 'Happy Married Life Chinna Maya & Chinna Akka 💖 Forever Together!';
+}
+</script>
+</body>
+</html>
